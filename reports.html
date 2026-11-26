@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Budget Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+            <h1>Budget<br>Tracker</h1>
+
+            <nav>
+                <a href="dashboard.html" class="active">⌂ Dashboard</a>
+                <a href="expenses.html">▣ Expenses</a>
+                <a href="budget.html">₦ Budget</a>
+                <a href="reports.html">▥ Reports</a>
+                <a href="settings.html">⚙ Settings</a>
+            </nav>
+
+            <a href="index.html" class="logout">↪ Logout</a>
+
+        </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="top-bar">
+
+            <input type="text" placeholder="⌕  Search...">
+
+            <div class="user">
+
+                <span class="notification">♧</span>
+
+                <div class="avatar">
+                    EV
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <h2>Reports</h2>
+
+            <p>Visualize your spending.</p>
+
+        </section>
+
+
+        <!-- Report Period -->
+        <div class="report-period">
+
+            <button class="selected">This Month</button>
+            <button>Last Month</button>
+            <button>This Year</button>
+
+        </div>
+
+
+        <!-- Spending Overview -->
+        <section class="report-card">
+
+            <h3>Spending Overview</h3>
+
+            <div class="chart">
+
+                <div class="chart-scale">
+                    <span>30k</span>
+                    <span>20k</span>
+                    <span>10k</span>
+                    <span>0k</span>
+                </div>
+
+                <div class="chart-area">
+
+                    <div class="grid-line line-30"></div>
+                    <div class="grid-line line-20"></div>
+                    <div class="grid-line line-10"></div>
+                    <div class="grid-line line-0"></div>
+
+                    <div class="bars">
+
+                        <div class="bar-group">
+                            <div class="bar bar-food"></div>
+                            <span>Food</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar bar-transport"></div>
+                            <span>Transport</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar bar-data"></div>
+                            <span>Data</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar bar-shopping"></div>
+                            <span>Shopping</span>
+                        </div>
+
+                        <div class="bar-group">
+                            <div class="bar bar-other"></div>
+                            <span>Other</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Top Categories -->
+        <section class="report-card categories-card">
+
+            <div class="category-heading">
+
+                <h3>Top Categories</h3>
+
+                <a href="#">View all →</a>
+
+            </div>
+
+
+            <div class="category-row">
+
+                <div class="category-name">
+                    <span class="category-icon">🍴</span>
+                    <span>Food</span>
+                </div>
+
+                <div class="category-progress">
+                    <div class="category-fill food-fill"></div>
+                </div>
+
+                <strong>40%</strong>
+
+            </div>
+
+
+            <div class="category-row">
+
+                <div class="category-name">
+                    <span class="category-icon">🚗</span>
+                    <span>Transport</span>
+                </div>
+
+                <div class="category-progress">
+                    <div class="category-fill transport-fill"></div>
+                </div>
+
+                <strong>30%</strong>
+
+            </div>
+
+
+            <div class="category-row">
+
+                <div class="category-name">
+                    <span class="category-icon">▣</span>
+                    <span>Data</span>
+                </div>
+
+                <div class="category-progress">
+                    <div class="category-fill data-fill"></div>
+                </div>
+
+                <strong>20%</strong>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

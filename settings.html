@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Budget Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+            <h1>Budget<br>Tracker</h1>
+
+            <nav>
+                <a href="dashboard.html" class="active">⌂ Dashboard</a>
+                <a href="expenses.html">▣ Expenses</a>
+                <a href="budget.html">₦ Budget</a>
+                <a href="reports.html">▥ Reports</a>
+                <a href="settings.html">⚙ Settings</a>
+            </nav>
+
+            <a href="index.html" class="logout">↪ Logout</a>
+
+        </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="top-bar">
+
+            <input type="text" placeholder="⌕  Search...">
+
+            <div class="user">
+
+                <span class="notification">♧</span>
+
+                <div class="avatar">
+                    EV
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <h2>Settings</h2>
+
+            <p>Manage your account and preferences.</p>
+
+        </section>
+
+
+        <!-- Profile Settings -->
+        <section class="settings-card">
+
+            <h3>Profile</h3>
+
+            <div class="profile-settings">
+
+                <div class="settings-avatar">
+                    EV
+                </div>
+
+                <div>
+                    <h4>Victoria Enoch</h4>
+                    <p>victoria@example.com</p>
+                </div>
+
+                <button class="settings-button">
+                    Edit Profile
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Preferences -->
+        <section class="settings-card">
+
+            <h3>Preferences</h3>
+
+            <div class="setting-row">
+
+                <div>
+                    <strong>Currency</strong>
+                    <p>Choose your preferred currency</p>
+                </div>
+
+                <select>
+                    <option>₦ Nigerian Naira</option>
+                    <option>$ US Dollar</option>
+                    <option>£ British Pound</option>
+                </select>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div>
+                    <strong>Email Notifications</strong>
+                    <p>Receive updates about your budget</p>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span></span>
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- Account -->
+        <section class="settings-card">
+
+            <h3>Account</h3>
+
+            <button class="danger-button">
+                Log Out
+            </button>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

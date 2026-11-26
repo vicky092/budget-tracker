@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget - Budget Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+            <h1>Budget<br>Tracker</h1>
+
+            <nav>
+                <a href="dashboard.html" class="active">⌂ Dashboard</a>
+                <a href="expenses.html">▣ Expenses</a>
+                <a href="budget.html">₦ Budget</a>
+                <a href="reports.html">▥ Reports</a>
+                <a href="settings.html">⚙ Settings</a>
+            </nav>
+
+            <a href="index.html" class="logout">↪ Logout</a>
+
+        </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="top-bar">
+
+            <input type="text" placeholder="⌕  Search...">
+
+            <div class="user">
+
+                <span class="notification">♧</span>
+
+                <div class="avatar">
+                    EV
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <h2>Budget</h2>
+
+            <p>
+                Set your monthly budget and track your progress.
+            </p>
+
+        </section>
+
+
+        <!-- Monthly Budget Card -->
+        <section class="monthly-budget-card">
+
+            <div class="budget-icon">
+                ▣
+            </div>
+
+            <div class="budget-info">
+
+                <p>Monthly Budget</p>
+
+                <h2>₦100,000</h2>
+
+            </div>
+
+            <button class="edit-budget">
+                Edit Budget
+            </button>
+
+        </section>
+
+
+        <!-- Spending Progress -->
+        <section class="spending-card">
+
+            <div class="progress-circle">
+
+                <div class="circle-inner">
+                    <strong>42.5%</strong>
+                </div>
+
+            </div>
+
+
+            <div class="spending-details">
+
+                <div class="spending-item">
+                    <span class="dot spent-dot"></span>
+
+                    <span>Spent</span>
+
+                    <strong>₦42,500</strong>
+                </div>
+
+
+                <div class="spending-item">
+                    <span class="dot remaining-dot"></span>
+
+                    <span>Remaining</span>
+
+                    <strong>₦57,500</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Tip -->
+        <section class="budget-tip">
+
+            <div class="tip-icon">
+                ♧
+            </div>
+
+            <p>
+                <strong>Tip:</strong> Try to keep your spending below 70% of your budget
+                for a stress-free month.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

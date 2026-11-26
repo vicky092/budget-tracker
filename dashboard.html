@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker - Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h1>Budget<br>Tracker</h1>
+
+            <nav>
+                <a href="dashboard.html" class="active">⌂ Dashboard</a>
+                <a href="expenses.html">▣ Expenses</a>
+                <a href="budget.html">₦ Budget</a>
+                <a href="reports.html">▥ Reports</a>
+                <a href="settings.html">⚙ Settings</a>
+            </nav>
+
+            <a href="index.html" class="logout">↪ Logout</a>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <div class="top-bar">
+
+                <input type="text" placeholder="Search...">
+
+                <div class="user">
+                    <span>🔔</span>
+                    <div class="avatar">EV</div>
+                </div>
+
+            </div>
+
+
+            <!-- Welcome -->
+            <section class="welcome">
+
+                <div>
+                    <h2>Good morning, Victoria!</h2>
+                    <p>Here's your spending overview for this month.</p>
+                </div>
+
+                <button class="month-button">November 2026⌄</button>
+
+            </section>
+
+
+            <!-- Summary Cards -->
+            <section class="summary">
+
+                <div class="summary-card">
+                    <div class="card-icon purple">₦</div>
+
+                    <div>
+                        <p>Monthly Budget</p>
+                        <h3>₦100,000</h3>
+                    </div>
+                </div>
+
+
+                <div class="summary-card">
+                    <div class="card-icon green">✓</div>
+
+                    <div>
+                        <p>Total Spent</p>
+                        <h3>₦42,500</h3>
+                    </div>
+                </div>
+
+
+                <div class="summary-card">
+                    <div class="card-icon blue">↗</div>
+
+                    <div>
+                        <p>Remaining</p>
+                        <h3>₦57,500</h3>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Budget Progress -->
+            <section class="budget-progress">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Monthly Budget</h3>
+                        <p>₦42,500 of ₦100,000 spent</p>
+                    </div>
+
+                    <strong>42.5%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+
+            </section>
+
+
+            <!-- Bottom Section -->
+            <section class="dashboard-bottom">
+
+                <!-- Recent Expenses -->
+                <div class="recent-expenses">
+
+                    <div class="section-heading">
+                        <h3>Recent Expenses</h3>
+                        <a href="expenses.html">View all →</a>
+                    </div>
+
+
+                    <div class="expense">
+                        <div class="expense-left">
+                            <span class="expense-icon">🍴</span>
+
+                            <div>
+                                <strong>Food</strong>
+                                <small>18 Nov 2026</small>
+                            </div>
+                        </div>
+
+                        <strong>₦10,000</strong>
+                    </div>
+
+
+                    <div class="expense">
+                        <div class="expense-left">
+                            <span class="expense-icon">🚗</span>
+
+                            <div>
+                                <strong>Transport</strong>
+                                <small>17 Nov 2026</small>
+                            </div>
+                        </div>
+
+                        <strong>₦5,000</strong>
+                    </div>
+
+
+                    <div class="expense">
+                        <div class="expense-left">
+                            <span class="expense-icon">📱</span>
+
+                            <div>
+                                <strong>Data</strong>
+                                <small>15 Nov 2026</small>
+                            </div>
+                        </div>
+
+                        <strong>₦3,500</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Goal Card -->
+                <div class="goal-card">
+
+                    <div class="goal-icon">◎</div>
+
+                    <h3>Stay on track!</h3>
+
+                    <p>
+                        Manage your budget and work towards
+                        your financial goals.
+                    </p>
+
+                    <a href="budget.html">Set a Budget</a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
