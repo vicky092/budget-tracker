@@ -36,14 +36,14 @@
 
 
 
-let button = document.getElementById("addExpense");
-let expenseName = document.getElementById("expenseName");
-let expenseList = document.getElementById("expenseList");
+// let button = document.getElementById("addExpense");
+// let expenseName = document.getElementById("expenseName");
+// let expenseList = document.getElementById("expenseList");
 
-button.onclick = function() {
+// button.onclick = function() {
 
-    let name = expenseName.value;
+//     let name = expenseName.value;
 
-    expenseList.innerHTML = name;
+//     expenseList.innerHTML = name;
 
-};
+// };
