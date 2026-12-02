@@ -14,12 +14,19 @@ body {
     min-height: 100vh;
 }
 
+.logo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
 
 /* SIDEBAR */
 
 .sidebar {
     width: 230px;
-    background-color: #29105f;
+    background: linear-gradient( 180deg, #2f073c, #830084 );
     color: white;
     padding: 30px 20px;
     display: flex;
@@ -36,23 +43,42 @@ body {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    color: white;
 }
 
-.sidebar nav a,
-.logout {
+.sidebar nav a ,
+.logout{
     color: white;
     text-decoration: none;
     padding: 13px 15px;
     border-radius: 8px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
 }
 
-.sidebar nav a:hover {
-    background-color: #6832d4;
+.sidebar nav a img{
+    color: white;
 }
 
-.logout {
+.sidebar nav a:hover, .logout:hover {
+    background-color: #830084;
+}
+
+.sidebar nav a.active, .logout:hover {
+    background-color: #830084;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background-color: #ccc;
+    width: 80%;
+}
+
+/* .logout {
     margin-top: auto;
-}
+} */
 
 
 /* MAIN CONTENT */
@@ -90,7 +116,7 @@ body {
 .avatar {
     width: 38px;
     height: 38px;
-    background-color: #5d28c7;
+    background-color: #830084;
     color: white;
     border-radius: 50%;
     display: flex;
@@ -158,7 +184,7 @@ body {
 
 .purple {
     background-color: #eee5ff;
-    color: #6427ce;
+    color: #830084;
 }
 
 .green {
@@ -210,7 +236,7 @@ body {
 }
 
 .section-heading strong {
-    color: #5722bd;
+    color: #830084;
 }
 
 .progress-bar {
@@ -223,10 +249,9 @@ body {
 .progress {
     width: 42.5%;
     height: 100%;
-    background-color: #5d28c7;
+    background: linear-gradient( 160deg, #2f073c, #830084 );
     border-radius: 10px;
 }
-
 
 /* BOTTOM SECTION */
 
@@ -289,7 +314,7 @@ body {
 
 .goal-card {
     width: 280px;
-    background-color: #5d28c7;
+    background: linear-gradient( 180deg, #2f073c, #830084 );
     color: white;
     border-radius: 12px;
     padding: 25px;
@@ -312,7 +337,7 @@ body {
 .goal-card a {
     display: inline-block;
     background-color: white;
-    color: #5421b6;
+    color: #830084;
     text-decoration: none;
     padding: 10px 18px;
     border-radius: 20px;
@@ -401,7 +426,7 @@ body {
 
 .form-group input:focus,
 .form-group select:focus {
-    border-color: #5d28c7;
+    border-color: #830084;
 }
 
 .add-button {
@@ -409,14 +434,14 @@ body {
     padding: 11px;
     border: none;
     border-radius: 7px;
-    background-color: #5d28c7;
+    background: linear-gradient( 160deg, #2f073c, #830084 );
     color: white;
     font-size: 14px;
     cursor: pointer;
 }
 
 .add-button:hover {
-    background-color: #48209d;
+    background-color: #830084;
 }
 
 
@@ -435,7 +460,7 @@ body {
 .wallet {
     width: 80px;
     height: 80px;
-    background-color: #5d28c7;
+    background-color: #830084;
     border-radius: 15px;
     display: flex;
     align-items: center;
@@ -455,7 +480,7 @@ body {
 }
 
 .expense-list .section-heading a {
-    color: #5d28c7;
+    color: #830084;
     text-decoration: none;
     font-size: 13px;
 }
@@ -554,7 +579,7 @@ body {
 /* Monthly Budget Card */
 
 .monthly-budget-card {
-    background: linear-gradient(100deg, #5821c7, #6d2be0);
+    background: linear-gradient( 160deg, #2f073c, #830084 );
     color: white;
     border-radius: 12px;
     padding: 22px 25px;
@@ -636,7 +661,7 @@ body {
     border-radius: 50%;
 
     background: conic-gradient(
-        #6327d5 42.5%,
+        #830084 42.5%,
         #eee9f8 42.5%
     );
 
@@ -694,7 +719,7 @@ body {
 }
 
 .spent-dot {
-    background-color: #6327d5;
+    background-color: #830084;
 }
 
 .remaining-dot {
@@ -724,14 +749,14 @@ body {
     width: 35px;
     height: 35px;
 
-    border: 2px solid #6327d5;
+    border: 2px solid #830084;
     border-radius: 50%;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    color: #6327d5;
+    color: #830084;
 
     flex-shrink: 0;
 }
@@ -769,9 +794,9 @@ body {
 }
 
 .report-period .selected {
-    background-color: #5d22c8;
+    background-color: #830084;
     color: white;
-    border-color: #5d22c8;
+    border-color: #830084;
 }
 
 
@@ -860,7 +885,7 @@ body {
 
 .bar {
     width: 27px;
-    background-color: #6327d5;
+    background-color: #830084;
     border-radius: 3px 3px 0 0;
 }
 
@@ -899,7 +924,7 @@ body {
 }
 
 .category-heading a {
-    color: #5d22c8;
+    color: #830084;
     text-decoration: none;
     font-size: 10px;
 }
@@ -938,7 +963,7 @@ body {
 
 .category-fill {
     height: 100%;
-    background-color: #6327d5;
+    background-color: #830084;
     border-radius: 10px;
 }
 
@@ -991,7 +1016,7 @@ body {
     height: 48px;
     border-radius: 50%;
 
-    background-color: #6327d5;
+    background-color: #830084;
     color: white;
 
     display: flex;
@@ -1018,7 +1043,7 @@ body {
     border: 1px solid #dcd5ef;
     background-color: white;
 
-    color: #5d22c8;
+    color: #830084;
 
     padding: 8px 14px;
     border-radius: 18px;
@@ -1095,7 +1120,7 @@ body {
 }
 
 .switch input:checked + span {
-    background-color: #6327d5;
+    background-color: #830084   ;
 }
 
 .switch input:checked + span::before {
@@ -1138,7 +1163,7 @@ body {
 
 .login-left {
     width: 45%;
-    background: linear-gradient(145deg, #351078, #5d22c8);
+    background: linear-gradient(180deg, #2f073c, #830084);
     color: white;
 
     padding: 45px;
@@ -1148,27 +1173,32 @@ body {
     justify-content: space-between;
 }
 
-.login-logo {
+/* .login-logo {
     display: flex;
     align-items: center;
     gap: 10px;
+} */
+
+
+.logo-icon{
+    transform:rotate(-30deg);
+    margin-top: -2rem;
+    margin-left: 90px;
 }
 
-.login-logo .logo-icon {
+/* .login-logo .logo-icon {
     width: 35px;
     height: 35px;
 
-    border: 2px solid white;
-    border-radius: 8px;
 
     display: flex;
     align-items: center;
     justify-content: center;
-}
+} */
 
 .login-logo h1 {
-    margin: 0;
-    font-size: 20px;
+    margin: 5rem;
+    font-size: 50px;
     line-height: 1.05;
 }
 
@@ -1177,19 +1207,15 @@ body {
     margin-bottom: 80px;
 }
 
-.login-message h2 {
-    margin: 0 0 15px;
-    font-size: 40px;
-    line-height: 1.15;
-}
 
 .login-message p {
-    margin: 0;
+    margin-top: -9rem;
+    margin-left: 3rem;
 
     color: rgba(255, 255, 255, 0.75);
 
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.5;
 }
 
 
@@ -1253,7 +1279,7 @@ body {
 
 .login-box input[type="email"]:focus,
 .login-box input[type="password"]:focus {
-    border-color: #6327d5;
+    border-color: #830084;
 }
 
 
@@ -1278,12 +1304,12 @@ body {
 }
 
 .remember input {
-    accent-color: #6327d5;
+    accent-color: #830084;
 }
 
 .login-options a,
 .signup-text a {
-    color: #6327d5;
+    color: #830084;
     text-decoration: none;
 }
 
@@ -1298,7 +1324,7 @@ body {
     border: none;
     border-radius: 7px;
 
-    background-color: #6327d5;
+    background: linear-gradient(160deg, #2f073c, #830084);
     color: white;
 
     font-size: 13px;
@@ -1307,7 +1333,7 @@ body {
 }
 
 .login-button:hover {
-    background-color: #5420b9;
+    background-color: #830084;
 }
 
 
@@ -1348,4 +1374,25 @@ body {
     .login-right {
         padding: 40px 25px;
     }
+}
+
+
+.expense-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.delete-button {
+    border: none;
+    background: #ffe5e5;
+    color: #d62828;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.delete-button:hover {
+    background: #ffd0d0;
 }
