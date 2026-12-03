@@ -1,22 +1,146 @@
-// // Get the expense form
 // const expenseForm = document.getElementById("expenseForm");
-
-// // Get the expense list
 // const expenseList = document.getElementById("expenseList");
 
-// // Listen for form submission
+
+// // Only run this code if we are on the Expenses page
+// if (expenseForm && expenseList) {
+
+//     // Get saved expenses from the browser
+//     let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+//     // Display expenses when the page loads
+//     displayExpenses();
+
+
+//     // Add a new expense
+//     expenseForm.addEventListener("submit", function(event) {
+
+//         event.preventDefault();
+
+//         // Get values from the form
+//         const expenseName = document.getElementById("expenseName").value;
+//         const expenseAmount = document.getElementById("expenseAmount").value;
+//         const expenseCategory = document.getElementById("expenseCategory").value;
+//         const expenseDate = document.getElementById("expenseDate").value;
+
+
+//         // Check if fields are filled
+//         if (
+//             expenseName === "" ||
+//             expenseAmount === "" ||
+//             expenseCategory === "Select category" ||
+//             expenseDate === ""
+//         ) {
+//             alert("Please fill in all the fields.");
+//             return;
+//         }
+
+
+//         // Create an expense object
+//         const newExpense = {
+//             name: expenseName,
+//             amount: expenseAmount,
+//             category: expenseCategory,
+//             date: expenseDate
+//         };
+
+
+//         // Add the new expense to the array
+//         expenses.push(newExpense);
+
+//         // Save expenses in the browser
+//         localStorage.setItem("expenses", JSON.stringify(expenses));
+
+//         // Display the expenses
+//         displayExpenses();
+
+//         // Clear the form
+//         expenseForm.reset();
+
+//     });
+
+
+//     // Function to display expenses
+//     function displayExpenses() {
+
+//         expenseList.innerHTML = `
+//             <div class="section-heading">
+//                 <div>
+//                     <h3>Recent Expenses</h3>
+//                     <p>Your latest recorded expenses.</p>
+//                 </div>
+//                 <a href="#">View all →</a>
+//             </div>
+//         `;
+
+
+//         expenses.forEach(function(expense, index) {
+
+//             const expenseItem = document.createElement("div");
+
+//             expenseItem.classList.add("expense");
+
+
+//             expenseItem.innerHTML = `
+//                 <div class="expense-left">
+
+//                     <span class="expense-icon ${expense.category.toLowerCase()}">
+//                         💳
+//                     </span>
+
+//                     <div>
+//                         <strong>${expense.name}</strong>
+//                         <small>${expense.date}</small>
+//                     </div>
+
+//                 </div>
+
+//                 <div class="expense-right">
+
+//                     <strong>₦${Number(expense.amount).toLocaleString()}</strong>
+
+//                     <button class="delete-button" onclick="deleteExpense(${index})">
+//                         Delete
+//                     </button>
+
+//                 </div>
+//             `;
+
+
+//             expenseList.appendChild(expenseItem);
+
+//         });
+
+//     }
+
+
+//     // Delete an expense
+//     function deleteExpense(index) {
+
+//         expenses.splice(index, 1);
+
+//         localStorage.setItem("expenses", JSON.stringify(expenses));
+
+//         displayExpenses();
+
+//     }
+
+// }
+
+
+// // Add a new expense
 // expenseForm.addEventListener("submit", function(event) {
 
-//     // Stop the page from refreshing
 //     event.preventDefault();
 
-//     // Get the values entered by the user
+//     // Get values from the form
 //     const expenseName = document.getElementById("expenseName").value;
 //     const expenseAmount = document.getElementById("expenseAmount").value;
 //     const expenseCategory = document.getElementById("expenseCategory").value;
 //     const expenseDate = document.getElementById("expenseDate").value;
 
-//     // Check if all fields are filled
+
+//     // Check if fields are filled
 //     if (
 //         expenseName === "" ||
 //         expenseAmount === "" ||
@@ -27,173 +151,297 @@
 //         return;
 //     }
 
-//     // Create a new expense
-//     const expense = document.createElement("div");
 
-//     expense.classList.add("expense");
+//     // Create an expense object
+//     const newExpense = {
+//         name: expenseName,
+//         amount: expenseAmount,
+//         category: expenseCategory,
+//         date: expenseDate
+//     };
 
-//     expense.innerHTML = `
-//         <div class="expense-left">
 
-//             <span class="expense-icon ${expenseCategory.toLowerCase()}">
-//                 💳
-//             </span>
+//     // Add the new expense to the array
+//     expenses.push(newExpense);
 
-//             <div>
-//                 <strong>${expenseName}</strong>
-//                 <small>${expenseDate}</small>
-//             </div>
 
-//         </div>
+//     // Save expenses in the browser
+//     localStorage.setItem("expenses", JSON.stringify(expenses));
 
-//         <strong>₦${Number(expenseAmount).toLocaleString()}</strong>
-//     `;
 
-//     // Add the expense to the list
-//     expenseList.appendChild(expense);
+//     // Display the expenses
+//     displayExpenses();
+
 
 //     // Clear the form
 //     expenseForm.reset();
 
-//     // Show success message
-//     alert("Expense added successfully!");
 // });
 
 
-// Get the expense form
-const expenseForm = document.getElementById("expenseForm");
+// // Function to display expenses
+// function displayExpenses() {
+//     // Clear the current list
+//     expenseList.innerHTML = `
+//         <div class="section-heading">
+//             <div>
+//                 <h3>Recent Expenses</h3>
+//                 <p>Your latest recorded expenses.</p>
+//             </div>
+//             <a href="#">View all →</a>
+//         </div>
+//     `;
 
-// Get the expense list
+//     // Display each expense
+//     expenses.forEach(function(expense, index) {
+//         const expenseItem = document.createElement("div");
+//         expenseItem.classList.add("expense");
+
+//         expenseItem.innerHTML = `
+//             <div class="expense-left">
+//                 <span class="expense-icon ${expense.category.toLowerCase()}">
+//                     💳
+//                 </span>
+
+//                 <div>
+//                     <strong>${expense.name}</strong>
+//                     <small>${expense.date}</small>
+//                 </div>
+//             </div>
+
+//             <div class="expense-right">
+//                 <strong>₦${Number(expense.amount).toLocaleString()}</strong>
+//                 <button class="delete-button" onclick="deleteExpense(${index})">
+//                     Delete
+//                 </button>
+//             </div>
+//         `;
+
+//         expenseList.appendChild(expenseItem);
+//     });
+// }
+
+// function deleteExpense(index) {
+//     // Remove the expense from the array
+//     expenses.splice(index, 1);
+
+//     // Update localStorage
+//     localStorage.setItem("expenses", JSON.stringify(expenses));
+
+//     // Display the updated list
+//     displayExpenses();
+// }
+
+
+// const editBudget = document.getElementById("editBudget");
+// const budgetInput = document.getElementById("budgetInput");
+// const budgetAmount = document.getElementById("budgetAmount");
+
+// editBudget.addEventListener("click", function() {
+
+//     const newBudget = budgetInput.value;
+
+//     if (newBudget === "") {
+//         alert("Please enter a budget.");
+//         return;
+//     }
+
+//     budgetAmount.textContent = "₦" + Number(newBudget).toLocaleString();
+
+//     budgetInput.value = "";
+// });
+
+
+
+
+// ==============================
+// EXPENSES
+// ==============================
+
+const expenseForm = document.getElementById("expenseForm");
 const expenseList = document.getElementById("expenseList");
 
 
-// Get saved expenses from the browser
-let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+// Check if we are on the Expenses page
+if (expenseForm && expenseList) {
+
+    // Get saved expenses
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
 
-// Display expenses when the page loads
-displayExpenses();
-
-
-// Add a new expense
-expenseForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    // Get values from the form
-    const expenseName = document.getElementById("expenseName").value;
-    const expenseAmount = document.getElementById("expenseAmount").value;
-    const expenseCategory = document.getElementById("expenseCategory").value;
-    const expenseDate = document.getElementById("expenseDate").value;
-
-
-    // Check if fields are filled
-    if (
-        expenseName === "" ||
-        expenseAmount === "" ||
-        expenseCategory === "Select category" ||
-        expenseDate === ""
-    ) {
-        alert("Please fill in all the fields.");
-        return;
-    }
-
-
-    // Create an expense object
-    const newExpense = {
-        name: expenseName,
-        amount: expenseAmount,
-        category: expenseCategory,
-        date: expenseDate
-    };
-
-
-    // Add the new expense to the array
-    expenses.push(newExpense);
-
-
-    // Save expenses in the browser
-    localStorage.setItem("expenses", JSON.stringify(expenses));
-
-
-    // Display the expenses
+    // Display saved expenses
     displayExpenses();
 
 
-    // Clear the form
-    expenseForm.reset();
+    // Add expense
+    expenseForm.addEventListener("submit", function(event) {
 
-});
+        event.preventDefault();
+
+        const expenseName = document.getElementById("expenseName").value;
+        const expenseAmount = document.getElementById("expenseAmount").value;
+        const expenseCategory = document.getElementById("expenseCategory").value;
+        const expenseDate = document.getElementById("expenseDate").value;
 
 
-// Function to display expenses
-function displayExpenses() {
-    // Clear the current list
-    expenseList.innerHTML = `
-        <div class="section-heading">
-            <div>
-                <h3>Recent Expenses</h3>
-                <p>Your latest recorded expenses.</p>
-            </div>
-            <a href="#">View all →</a>
-        </div>
-    `;
+        // Check fields
+        if (
+            expenseName === "" ||
+            expenseAmount === "" ||
+            expenseCategory === "Select category" ||
+            expenseDate === ""
+        ) {
+            alert("Please fill in all the fields.");
+            return;
+        }
 
-    // Display each expense
-    expenses.forEach(function(expense, index) {
-        const expenseItem = document.createElement("div");
-        expenseItem.classList.add("expense");
 
-        expenseItem.innerHTML = `
-            <div class="expense-left">
-                <span class="expense-icon ${expense.category.toLowerCase()}">
-                    💳
-                </span>
+        // Create expense
+        const newExpense = {
+            name: expenseName,
+            amount: expenseAmount,
+            category: expenseCategory,
+            date: expenseDate
+        };
 
+
+        // Add expense
+        expenses.push(newExpense);
+
+
+        // Save expense
+        localStorage.setItem("expenses", JSON.stringify(expenses));
+
+
+        // Display expenses
+        displayExpenses();
+
+
+        // Clear form
+        expenseForm.reset();
+
+    });
+
+
+    // Display expenses
+    function displayExpenses() {
+
+        expenseList.innerHTML = `
+            <div class="section-heading">
                 <div>
-                    <strong>${expense.name}</strong>
-                    <small>${expense.date}</small>
+                    <h3>Recent Expenses</h3>
+                    <p>Your latest recorded expenses.</p>
                 </div>
-            </div>
 
-            <div class="expense-right">
-                <strong>₦${Number(expense.amount).toLocaleString()}</strong>
-                <button class="delete-button" onclick="deleteExpense(${index})">
-                    Delete
-                </button>
+                <a href="#">View all →</a>
             </div>
         `;
 
-        expenseList.appendChild(expenseItem);
-    });
+
+        expenses.forEach(function(expense, index) {
+
+            const expenseItem = document.createElement("div");
+
+            expenseItem.classList.add("expense");
+
+
+            expenseItem.innerHTML = `
+                <div class="expense-left">
+
+                    <span class="expense-icon ${expense.category.toLowerCase()}">
+                        💳
+                    </span>
+
+                    <div>
+                        <strong>${expense.name}</strong>
+                        <small>${expense.date}</small>
+                    </div>
+
+                </div>
+
+
+                <div class="expense-right">
+
+                    <strong>
+                        ₦${Number(expense.amount).toLocaleString()}
+                    </strong>
+
+                    <button
+                        class="delete-button"
+                        onclick="deleteExpense(${index})">
+                        Delete
+                    </button>
+
+                </div>
+            `;
+
+
+            expenseList.appendChild(expenseItem);
+
+        });
+
+    }
+
+
+    // Delete expense
+    window.deleteExpense = function(index) {
+
+        expenses.splice(index, 1);
+
+        localStorage.setItem("expenses", JSON.stringify(expenses));
+
+        displayExpenses();
+
+    };
+
 }
 
-function deleteExpense(index) {
-    // Remove the expense from the array
-    expenses.splice(index, 1);
 
-    // Update localStorage
-    localStorage.setItem("expenses", JSON.stringify(expenses));
-
-    // Display the updated list
-    displayExpenses();
-}
-
+// ==============================
+// BUDGET
+// ==============================
 
 const editBudget = document.getElementById("editBudget");
 const budgetInput = document.getElementById("budgetInput");
 const budgetAmount = document.getElementById("budgetAmount");
 
-editBudget.addEventListener("click", function() {
 
-    const newBudget = budgetInput.value;
+if (editBudget && budgetInput && budgetAmount) {
 
-    if (newBudget === "") {
-        alert("Please enter a budget.");
-        return;
-    }
+    // Get saved budget
+    let budget = localStorage.getItem("budget") || 100000;
 
-    budgetAmount.textContent = "₦" + Number(newBudget).toLocaleString();
+    // Show saved budget when page loads
+    budgetAmount.textContent =
+        "₦" + Number(budget).toLocaleString();
 
-    budgetInput.value = "";
-});
+
+    // Edit budget
+    editBudget.addEventListener("click", function() {
+
+        const newBudget = budgetInput.value;
+
+
+        if (newBudget === "") {
+
+            alert("Please enter a budget.");
+
+            return;
+        }
+
+
+        // Save the new budget
+        localStorage.setItem("budget", newBudget);
+
+
+        // Display the new budget
+        budgetAmount.textContent =
+            "₦" + Number(newBudget).toLocaleString();
+
+
+        // Clear input
+        budgetInput.value = "";
+
+    });
+
+}
