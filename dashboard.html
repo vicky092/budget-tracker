@@ -67,7 +67,7 @@
 
                     <div>
                         <p>Monthly Budget</p>
-                        <h3>₦100,000</h3>
+                        <h2 id="budgetAmount">₦100,000</h2>
                     </div>
                 </div>
 
@@ -77,7 +77,7 @@
 
                     <div>
                         <p>Total Spent</p>
-                        <h3>₦42,500</h3>
+                        <h3 id="dashboardSpent">₦42,500</h3>
                     </div>
                 </div>
 
@@ -87,7 +87,7 @@
 
                     <div>
                         <p>Balance</p>
-                        <h3>₦57,500</h3>
+                        <h3 id="dashboardBalance">₦57,500</h3>
                     </div>
                 </div>
 
@@ -100,14 +100,14 @@
                 <div class="section-heading">
                     <div>
                         <h3>Monthly Budget</h3>
-                        <p>₦42,500 of ₦100,000 spent</p>
+                        <p id="dashboardBudgetText">₦0 of ₦0 spent</p>
                     </div>
 
-                    <strong>42.5%</strong>
+                    <strong id="dashboardPercentage">0%</strong>
                 </div>
 
                 <div class="progress-bar">
-                    <div class="progress"></div>
+                    <div class="progress" id="dashboardProgress"></div>
                 </div>
 
             </section>
@@ -116,7 +116,6 @@
             <!-- Bottom Section -->
             <section class="dashboard-bottom">
 
-                <!-- Recent Expenses -->
                 <div class="recent-expenses">
 
                     <div class="section-heading">
@@ -124,47 +123,7 @@
                         <a href="expenses.html">View all →</a>
                     </div>
 
-
-                    <div class="expense">
-                        <div class="expense-left">
-                            <span class="expense-icon">🍴</span>
-
-                            <div>
-                                <strong>Food</strong>
-                                <small>18 Nov 2026</small>
-                            </div>
-                        </div>
-
-                        <strong>₦10,000</strong>
-                    </div>
-
-
-                    <div class="expense">
-                        <div class="expense-left">
-                            <span class="expense-icon">🚗</span>
-
-                            <div>
-                                <strong>Transport</strong>
-                                <small>17 Nov 2026</small>
-                            </div>
-                        </div>
-
-                        <strong>₦5,000</strong>
-                    </div>
-
-
-                    <div class="expense">
-                        <div class="expense-left">
-                            <span class="expense-icon">📱</span>
-
-                            <div>
-                                <strong>Data</strong>
-                                <small>15 Nov 2026</small>
-                            </div>
-                        </div>
-
-                        <strong>₦3,500</strong>
-                    </div>
+                    <div id="dashboardExpenseList"></div>
 
                 </div>
 
@@ -190,6 +149,8 @@
         </main>
 
     </div>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>

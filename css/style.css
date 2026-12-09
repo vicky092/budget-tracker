@@ -1396,3 +1396,24 @@ hr {
 .delete-button:hover {
     background: #ffd0d0;
 }
+
+
+/* Dashboard recent expenses */
+
+#dashboardExpenseList {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+
+/* Keep dashboard cards from stretching */
+
+.dashboard-bottom {
+    align-items: start;
+}
+
+
+.recent-expenses,
+.goal-card {
+    height: fit-content;
+}

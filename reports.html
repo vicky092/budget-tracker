@@ -95,27 +95,27 @@
                     <div class="bars">
 
                         <div class="bar-group">
-                            <div class="bar bar-food"></div>
+                            <div class="bar bar-food" id="reportFoodBar"></div>
                             <span>Food</span>
                         </div>
 
                         <div class="bar-group">
-                            <div class="bar bar-transport"></div>
+                            <div class="bar bar-transport" id="reportTransportBar"></div>
                             <span>Transport</span>
                         </div>
 
                         <div class="bar-group">
-                            <div class="bar bar-data"></div>
+                            <div class="bar bar-data" id="reportDataBar"></div>
                             <span>Data</span>
                         </div>
 
                         <div class="bar-group">
-                            <div class="bar bar-shopping"></div>
+                            <div class="bar bar-shopping" id="reportShoppingBar"></div>
                             <span>Shopping</span>
                         </div>
 
                         <div class="bar-group">
-                            <div class="bar bar-other"></div>
+                            <div class="bar bar-other" id="reportOtherBar"></div>
                             <span>Other</span>
                         </div>
 
@@ -148,42 +148,40 @@
                 </div>
 
                 <div class="category-progress">
-                    <div class="category-fill food-fill"></div>
+                    <div class="category-fill food-fill" id="foodCategoryFill"></div>
                 </div>
 
-                <strong>40%</strong>
+                <strong id="foodPercentage">0%</strong>
 
             </div>
 
 
-            <div class="category-row">
-
+           <div class="category-row">
                 <div class="category-name">
                     <span class="category-icon">🚗</span>
                     <span>Transport</span>
                 </div>
 
                 <div class="category-progress">
-                    <div class="category-fill transport-fill"></div>
+                    <div class="category-fill transport-fill" id="transportCategoryFill"></div>
                 </div>
 
-                <strong>30%</strong>
+                <strong id="transportPercentage">0%</strong>
 
             </div>
 
 
-            <div class="category-row">
-
+           <div class="category-row">
                 <div class="category-name">
                     <span class="category-icon">▣</span>
                     <span>Data</span>
                 </div>
 
                 <div class="category-progress">
-                    <div class="category-fill data-fill"></div>
+                    <div class="category-fill data-fill" id="dataCategoryFill"></div>
                 </div>
 
-                <strong>20%</strong>
+                <strong id="dataPercentage">0%</strong>
 
             </div>
 
@@ -192,6 +190,7 @@
     </main>
 
 </div>
+<script src="js/script.js"></script>
 
 </body>
 </html>
