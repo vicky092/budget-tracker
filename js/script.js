@@ -1,6 +1,5 @@
-// ==============================
+
 // DASHBOARD
-// ==============================
 
 const budgetAmount = document.getElementById("budgetAmount");
 const spentAmount = document.getElementById("spentAmount");
@@ -17,9 +16,8 @@ const dashboardPercentage =
     document.getElementById("dashboardPercentage");
 
 
-// ==============================
+
 // EXPENSES PAGE
-// ==============================
 
 const expenseForm = document.getElementById("expenseForm");
 const expenseList = document.getElementById("expenseList");
@@ -68,11 +66,13 @@ if (expenseForm && expenseList) {
 
         // Create expense
         const newExpense = {
-            name: expenseName,
-            amount: expenseAmount,
-            category: expenseCategory,
-            date: expenseDate
-        };
+                name: expenseName,
+                amount: expenseAmount,
+                category: expenseCategory,
+                date: expenseDate,
+                month: new Date(expenseDate).getMonth(),
+                year: new Date(expenseDate).getFullYear()
+            };
 
 
         // Add expense
@@ -178,17 +178,22 @@ if (expenseForm && expenseList) {
 }
 
 
-// ==============================
-// BUDGET PAGE
-// ==============================
+// BUdget page
 
 const editBudget = document.getElementById("editBudget");
 const budgetInput = document.getElementById("budgetInput");
 
 if (editBudget && budgetInput) {
 
-    let budget =
-        Number(localStorage.getItem("budget")) || 100000;
+        const currentDate = new Date();
+
+        const monthKey =
+            currentDate.getFullYear() +
+            "-" +
+            currentDate.getMonth();
+
+        let budget =
+            Number(localStorage.getItem("budget-" + monthKey)) || 100000;
 
 
     // Show saved budget
@@ -202,7 +207,7 @@ if (editBudget && budgetInput) {
 
     // Edit budget
     editBudget.addEventListener("click", function() {
-
+        
         const newBudget =
             Number(budgetInput.value);
 
@@ -217,8 +222,15 @@ if (editBudget && budgetInput) {
 
 
         // Save budget
+        const currentDate = new Date();
+
+        const monthKey =
+            currentDate.getFullYear() +
+            "-" +
+            currentDate.getMonth();
+
         localStorage.setItem(
-            "budget",
+            "budget-" + monthKey,
             newBudget
         );
 
@@ -244,20 +256,43 @@ if (editBudget && budgetInput) {
 }
 
 
-// ==============================
-// CALCULATIONS
-// ==============================
+//Calculations
 
 function updateCalculations() {
 
     // Get saved expenses
-    const savedExpenses =
-        JSON.parse(localStorage.getItem("expenses")) || [];
+    const allExpenses =
+    JSON.parse(localStorage.getItem("expenses")) || [];
+
+        const currentDate = new Date();
+
+        const currentMonth =
+            currentDate.getMonth();
+
+        const currentYear =
+            currentDate.getFullYear();
+
+
+        const savedExpenses =
+            allExpenses.filter(function(expense) {
+
+                return (
+                    Number(expense.month) === currentMonth &&
+                    Number(expense.year) === currentYear
+                );
+
+            });
 
 
     // Get saved budget
-    const budget =
-        Number(localStorage.getItem("budget")) || 100000;
+
+        const monthKey =
+            currentDate.getFullYear() +
+            "-" +
+            currentDate.getMonth();
+
+        const budget =
+            Number(localStorage.getItem("budget-" + monthKey)) || 100000;
 
 
     // Calculate total spent
@@ -353,9 +388,8 @@ function updateCalculations() {
 updateCalculations();
 
 
-// ==============================
-// DASHBOARD UPDATES
-// ==============================
+
+// My dashboard update function
 
 function updateDashboard() {
 
@@ -376,7 +410,7 @@ function updateDashboard() {
     });
 
 
-    // Calculate percentage
+    // Calculating my percentage
     let percentage = 0;
 
     if (budget > 0) {
@@ -392,7 +426,7 @@ function updateDashboard() {
     }
 
 
-    // Dashboard budget text
+    // This is for dashboard budget text
     const dashboardBudgetText =
         document.getElementById("dashboardBudgetText");
 
@@ -408,7 +442,7 @@ function updateDashboard() {
     }
 
 
-    // Dashboard percentage
+    // This is for Dashboard percentage
     const dashboardPercentage =
         document.getElementById("dashboardPercentage");
 
@@ -420,7 +454,7 @@ function updateDashboard() {
     }
 
 
-    // Progress bar
+    // This is for Progress bar
     const dashboardProgress =
         document.getElementById("dashboardProgress");
 
@@ -432,7 +466,7 @@ function updateDashboard() {
     }
 
 
-    // Recent expenses
+    // This is for Recent expenses
     const dashboardExpenseList =
         document.getElementById("dashboardExpenseList");
 
@@ -441,7 +475,7 @@ function updateDashboard() {
         dashboardExpenseList.innerHTML = "";
 
 
-        // Show latest 5 expenses
+        // This is for showing latest 5 expenses
         const recentExpenses =
             savedExpenses.slice(-4).reverse();
 
@@ -522,9 +556,7 @@ function getExpenseIcon(category) {
 updateDashboard();
 
 
-// ==============================
 // REPORTS
-// ==============================
 
 function updateReports() {
 
